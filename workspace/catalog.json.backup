@@ -1,0 +1,96 @@
+{
+  "note": "content_hash: значения не вычислялись — в текущей среде нет инструмента для расчёта хэшей; поле заполняется только при появлении достоверных данных.",
+  "documents": [
+    {
+      "document_id": "doc-001",
+      "original_path": "input/courses/database_indexes.md",
+      "current_path": "data/courses/database_indexes.md",
+      "title": "Индексы баз данных",
+      "category": "courses",
+      "content_hash": null,
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "doc-002",
+      "original_path": "input/courses/python_notes.txt",
+      "current_path": "data/courses/python_notes.txt",
+      "title": "Python",
+      "category": "courses",
+      "content_hash": null,
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "doc-003",
+      "original_path": "input/courses/search_basics.md",
+      "current_path": "data/courses/search_basics.md",
+      "title": "Основы информационного поиска",
+      "category": "courses",
+      "content_hash": null,
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "doc-004",
+      "original_path": "input/projects/vector_search.md",
+      "current_path": "data/courses/vector_search.md",
+      "title": "Векторный поиск",
+      "category": "courses",
+      "content_hash": null,
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "doc-005",
+      "original_path": "input/projects/course_planner.txt",
+      "current_path": "data/projects/course_planner.txt",
+      "title": "Планировщик учебных проектов",
+      "category": "projects",
+      "content_hash": null,
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "doc-006",
+      "original_path": "input/projects/architecture_note.md",
+      "current_path": "data/projects/architecture_note.md",
+      "title": "Архитектурная заметка",
+      "category": "projects",
+      "content_hash": null,
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "doc-007",
+      "original_path": "input/meetings/team_a/meeting.md",
+      "current_path": "data/meetings/team_a/meeting.md",
+      "title": "Встреча команды A",
+      "category": "meetings",
+      "content_hash": null,
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "doc-008",
+      "original_path": "input/meetings/team_b/meeting.md",
+      "current_path": "data/meetings/team_b/meeting.md",
+      "title": "Встреча команды B",
+      "category": "meetings",
+      "content_hash": null,
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "doc-009",
+      "original_path": "input/misc/project_readme.md",
+      "current_path": "data/misc/project_readme.md",
+      "title": "Проект заметок",
+      "category": "misc",
+      "content_hash": null,
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "doc-010",
+      "original_path": "input/misc/empty.txt",
+      "current_path": "data/misc/empty.txt",
+      "title": null,
+      "category": "misc",
+      "content_hash": null,
+      "indexing_status": "not_indexed",
+      "note": "Пустой документ (0 байт), содержимое отсутствует"
+    }
+  ]
+}

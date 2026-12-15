@@ -1,0 +1,110 @@
+{
+  "documents": [
+    {
+      "document_id": "40893aee-8139-5084-a13e-bdc4df329a0e",
+      "original_path": "input/courses/database_indexes.md",
+      "current_path": "data/courses/database_indexes.md",
+      "title": "Индексы баз данных",
+      "category": "courses",
+      "content_hash": "9b313806752a0ae683a1091cd3eca41693b4fdc2d956049eb0cb9af9f82573e7",
+      "indexing_status": "indexed",
+      "excerpts": [
+        {
+          "excerpt_id": "7428a3ff3f1d1a3ac8c4cb9dd6cbadbecfffa26cfa1191092f464b966e268b65",
+          "start_line": 1,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "document_id": "79c6cda7-cfc9-52f8-a8db-f94da3de09e1",
+      "original_path": "input/courses/python_notes.txt",
+      "current_path": "data/courses/python_notes.txt",
+      "title": "Python",
+      "category": "courses",
+      "content_hash": "baa450fed77e77205b0a80eb7b330ba1f939789fefc897a1479da442032f2985",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "489cc03d-f531-5ced-af11-58418581ed1c",
+      "original_path": "input/courses/search_basics.md",
+      "current_path": "data/courses/search_basics.md",
+      "title": "Основы информационного поиска",
+      "category": "courses",
+      "content_hash": "e7e27a04626b8ee5e839656a6d1bccfc5407cf61e5b4c1cd7d0ac7c5474c4676",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "d0f6bcb8-986d-5720-803b-b5cd97d1db93",
+      "original_path": "input/projects/vector_search.md",
+      "current_path": "data/courses/vector_search.md",
+      "title": "Векторный поиск",
+      "category": "courses",
+      "content_hash": "e29d4c61a113833db56b9ca67fd1b5e095d1febff5960daff4a1d2fba5e07131",
+      "indexing_status": "indexed",
+      "excerpts": [
+        {
+          "excerpt_id": "1fb796228ef8e12da9447321dee7ccbc37f2b2c93f8286cefa79841131ed96fd",
+          "start_line": 1,
+          "end_line": 10
+        }
+      ]
+    },
+    {
+      "document_id": "ae668170-365d-5e33-bc34-850c13337201",
+      "original_path": "input/projects/course_planner.txt",
+      "current_path": "data/projects/course_planner.txt",
+      "title": "Планировщик учебных проектов",
+      "category": "projects",
+      "content_hash": "3b4ac33819c25d4b03b4bedc3e8afbb2345872d75dc460ec2244871e98a926b9",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "5958fc5b-a748-5c77-824e-c0fb583d22d1",
+      "original_path": "input/projects/architecture_note.md",
+      "current_path": "data/projects/architecture_note.md",
+      "title": "Архитектурная заметка",
+      "category": "projects",
+      "content_hash": "9d407063f1dea8918ca49bcf9b8576a3cd60bec523ce7892f95d6cddb9c0d2f5",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "7dc48a3f-c22c-5ce9-aabb-957536ce7aae",
+      "original_path": "input/meetings/team_a/meeting.md",
+      "current_path": "data/meetings/team_a/meeting.md",
+      "title": "Встреча команды A",
+      "category": "meetings",
+      "content_hash": "4337cf2b8d1a7501074361b975e38d471cd66d3d17a7d3192323aebf1ec855a1",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "a0d084eb-feb1-5c4b-a89a-f57222a52878",
+      "original_path": "input/meetings/team_b/meeting.md",
+      "current_path": "data/meetings/team_b/meeting.md",
+      "title": "Встреча команды B",
+      "category": "meetings",
+      "content_hash": "45a5f2f4246f72d27fc5b30ef8823927681f6285a273d0faadcf4ab7e61659ef",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "266f173e-2376-5cf2-ba24-cfbca01a06b7",
+      "original_path": "input/misc/project_readme.md",
+      "current_path": "data/misc/project_readme.md",
+      "title": "Проект заметок",
+      "category": "misc",
+      "content_hash": "67b2d26fc5d44a7f649daa594bd1cc9749fef28ec1b14f4125541c064c5a47be",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "4532834b-c436-50c8-9c19-441a3b654348",
+      "original_path": "input/misc/empty.txt",
+      "current_path": "data/misc/empty.txt",
+      "title": null,
+      "category": "misc",
+      "content_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexing_status": "not_indexed",
+      "note": "Пустой документ (0 байт), содержимое отсутствует"
+    }
+  ],
+  "hash_algorithm": "sha256"
+}
