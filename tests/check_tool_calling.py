@@ -24,16 +24,24 @@ def main() -> None:
 
     tool_calls = response.tool_calls
 
-    if not tool_calls:
-        print("FAIL: модель не вызвала инструмент.")
-        print("Ответ модели:", response.content)
-        return
+    if len(tool_calls) != 1:
+        raise RuntimeError(
+            f"Expected exactly one tool call, got {len(tool_calls)}"
+        )
 
-    print(f"PASS: получено вызовов: {len(tool_calls)}")
+    call = tool_calls[0]
 
-    for call in tool_calls:
-        print("Название:", call["name"])
-        print("Аргументы:", call["args"])
+    if call["name"] != "confirm_tool_call":
+        raise RuntimeError(
+            f"Unexpected tool: {call['name']}"
+        )
+
+    if call["args"] != {"value": "tool_call_ok"}:
+        raise RuntimeError(
+            f"Unexpected arguments: {call['args']}"
+        )
+
+    print("PASS: tool calling works correctly")
 
 
 if __name__ == "__main__":

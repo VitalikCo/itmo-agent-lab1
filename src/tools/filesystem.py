@@ -429,6 +429,17 @@ def write(
 
         file_path = _safe_path(path)
 
+        # catalog.json is managed only by catalog tools.
+        catalog_path = (_root() / "catalog.json").resolve(
+            strict=False
+        )
+
+        if file_path == catalog_path:
+            raise PermissionError(
+                "Direct modification of catalog.json is forbidden. "
+                "Use register_document or update_document_catalog."
+            )
+
         file_path.parent.mkdir(
             parents=True,
             exist_ok=True,

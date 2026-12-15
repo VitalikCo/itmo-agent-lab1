@@ -10,7 +10,10 @@ from src.agent.prompt import SYSTEM_PROMPT
 from src.tools.filesystem import FILE_TOOLS
 
 from src.tools.skills import load_skill
-from src.tools.catalog import register_document
+from src.tools.catalog import (
+    register_document,
+    update_document_catalog,
+)
 
 
 def build_agent(
@@ -22,6 +25,7 @@ def build_agent(
         *FILE_TOOLS,
         load_skill,
         register_document,
+        update_document_catalog,
         *extra_tools,
     ]
 

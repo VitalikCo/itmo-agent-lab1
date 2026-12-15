@@ -121,11 +121,6 @@ async def main():
 
         print("\nSearching Elasticsearch through MCP...")
 
-        search_result = await search.ainvoke({
-            "query": "информационный поиск",
-            "limit": 5,
-        })
-
         search_result = decode_tool_result(
             await search.ainvoke({
                 "query": "информационный поиск",

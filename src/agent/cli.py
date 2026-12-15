@@ -23,7 +23,10 @@ from src.agent.graph import build_agent, save_graph_diagram
 from src.tools.filesystem import FILE_TOOLS
 
 from src.tools.skills import load_skill
-from src.tools.catalog import register_document
+from src.tools.catalog import (
+    register_document,
+    update_document_catalog,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -300,6 +303,7 @@ async def main():
             *FILE_TOOLS,
             load_skill,
             register_document,
+            update_document_catalog,
             *mcp_tools,
         ]
 

@@ -66,6 +66,20 @@ Do not replace existing records.
 After registration, verify the returned document_id
 and indexing_status.
 
+For an already registered document, preserve its
+original_path, document_id and existing metadata.
+
+When moving an indexed document:
+- Call register_document after the filesystem move.
+- Use the original original_path from the catalog.
+- Use the new current_path.
+- Check indexing_status returned by the tool.
+- If status is needs_sync, synchronize all existing
+  excerpts through MCP using the new current_path.
+- After all MCP upserts succeed, set indexing_status
+  to indexed using update_document_catalog.
+- If any MCP operation fails, preserve needs_sync.
+
 ### 6. Verify
 
 After moving documents:

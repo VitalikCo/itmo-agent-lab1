@@ -96,7 +96,7 @@ CLI сам запускает `src/mcp_server/server.py` через MCP stdio, �
 
 ## Архитектура
 
-`src/agent/graph.py` строит агента через готовую фабрику `langchain.agents.create_agent`. Фабрика получает LLM, системный промпт, локальные tools, два служебных tools и MCP tools.
+`src/agent/graph.py` строит агента через готовую фабрику `langchain.agents.create_agent`. Фабрика получает LLM, системный промпт, локальные tools, три служебных tools (`load_skill`, `register_document`, `update_document_catalog`) и MCP tools.
 
 ```mermaid
 flowchart TD
@@ -122,7 +122,7 @@ flowchart TD
 | `head(path, n)`, `tail(path, n)` | Первые/последние строки |
 | `grep(pattern, path, recursive, max_matches)` | Поиск буквальной подстроки с номером строки |
 | `ls(path)` | Содержимое одного уровня каталога, тип и размер |
-| `write(path, content, mode)` | Запись UTF-8: `overwrite` или `append` |
+| `write(path, content, mode)` | Запись UTF-8: `overwrite` или `append`. Изменение `workspace/catalog.json` запрещено |
 | `move(source, destination)` | Перемещение из input в data или внутри data |
 | `web_fetch(url)` | Загрузка публичной HTML/текстовой страницы |
 
@@ -133,6 +133,8 @@ flowchart TD
 ### Каталог и Skills
 
 - `register_document` регистрирует уже перемещённый документ: вычисляет SHA-256 по реальным байтам, назначает UUID, обновляет `catalog.json` атомарно и не создаёт дубль при повторной регистрации.
+- `update_document_catalog` обновляет статус индексации и метаданные выдержек без перезаписи других документов.
+- Обычный файловый инструмент `write` не может изменять `workspace/catalog.json`.
 - `load_skill` загружает полную инструкцию выбранного Skill. При старте агенту доступны только названия и описания Skills.
 - `skills/organize_files/SKILL.md` описывает осмотр, классификацию, перемещение, регистрацию и проверки.
 - `skills/index_excerpts/SKILL.md` описывает выбор выдержек, MCP-индексацию, проверку поиска и синхронизацию путей.
@@ -149,6 +151,10 @@ MCP-сервер расположен в `src/mcp_server/server.py` и испо�
 Сервер сверяет каталог, путь, заголовок, категорию, SHA-256, диапазон и точный текст строк источника. Нумерация строк начинается с 1, `end_line` включителен. Пустые выдержки не индексируются. `excerpt_id` детерминированно зависит от `document_id`, `content_hash` и диапазона строк, поэтому повторный upsert одной версии и диапазона обновляет существующую запись.
 
 Поиск выполняется Elasticsearch `multi_match` по полям `text` и `title`; `limit` – от 1 до 50. Возвращаются текст, `document_id`, `current_path`, `title`, `category`, диапазон строк и hash.
+
+После успешной MCP-индексации метаданные выдержек сохраняются через `update_document_catalog`.
+
+При перемещении ранее индексированного документа `register_document` обновляет `current_path` и устанавливает статус `needs_sync`. После обновления путей всех выдержек через MCP статус меняется на `indexed`.
 
 ## Контракты данных
 

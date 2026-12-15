@@ -9,6 +9,7 @@ import uuid
 from pathlib import Path
 
 from langchain_core.tools import tool
+from typing import Literal
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -163,11 +164,24 @@ def register_document(
             except (ValueError, KeyError, TypeError):
                 document["document_id"] = str(uuid.uuid4())
 
+            previous_path = document.get("current_path")
+            previous_hash = document.get("content_hash")
+
             if (
-                document.get("content_hash")
-                and document["content_hash"] != content_hash
+                previous_hash
+                and previous_hash != content_hash
             ):
                 document["indexing_status"] = "needs_reindex"
+
+            elif (
+                previous_path
+                and previous_path != current_value
+                and (
+                    document.get("indexing_status") == "indexed"
+                    or document.get("excerpts")
+                )
+            ):
+                document["indexing_status"] = "needs_sync"
 
             document["original_path"] = original_value
             document["current_path"] = current_value
@@ -220,6 +234,187 @@ def register_document(
                 "content_hash": content_hash,
                 "indexing_status": document["indexing_status"],
                 "catalog_documents": len(documents),
+            },
+            ensure_ascii=False,
+        )
+
+    except Exception as exc:
+        return json.dumps(
+            {
+                "ok": False,
+                "error": type(exc).__name__,
+                "message": str(exc),
+            },
+            ensure_ascii=False,
+        )
+
+@tool("update_document_catalog")
+def update_document_catalog(
+    document_id: str,
+    indexing_status: Literal[
+        "not_indexed",
+        "indexed",
+        "needs_sync",
+        "needs_reindex",
+    ],
+    excerpt_id: str | None = None,
+    start_line: int | None = None,
+    end_line: int | None = None,
+) -> str:
+    """
+    Update indexing status and excerpt metadata
+    of an existing document in catalog.json.
+
+    Called after successful MCP operations.
+    Does not replace other document records.
+    """
+
+    try:
+        root = workspace_root()
+        catalog_path = root / "catalog.json"
+
+        if not catalog_path.is_file():
+            raise FileNotFoundError("catalog.json not found")
+
+        catalog = json.loads(
+            catalog_path.read_text(encoding="utf-8")
+        )
+
+        documents = catalog.get("documents")
+
+        if not isinstance(documents, list):
+            raise ValueError("Invalid catalog structure")
+
+        matches = [
+            doc for doc in documents
+            if doc.get("document_id") == document_id
+        ]
+
+        if len(matches) != 1:
+            raise ValueError(
+                f"Expected one document, found {len(matches)}"
+            )
+
+        document = matches[0]
+
+        supplied = (
+            excerpt_id is not None,
+            start_line is not None,
+            end_line is not None,
+        )
+
+        if any(supplied) and not all(supplied):
+            raise ValueError(
+                "excerpt_id, start_line and end_line "
+                "must be provided together"
+            )
+
+        if all(supplied):
+            if (
+                not isinstance(excerpt_id, str)
+                or len(excerpt_id) != 64
+                or any(
+                    c not in "0123456789abcdef"
+                    for c in excerpt_id
+                )
+            ):
+                raise ValueError("Invalid excerpt_id")
+
+            if (
+                isinstance(start_line, bool)
+                or isinstance(end_line, bool)
+                or start_line < 1
+                or end_line < start_line
+            ):
+                raise ValueError("Invalid excerpt line range")
+
+            relative = Path(document["current_path"])
+
+            if (
+                relative.is_absolute()
+                or ".." in relative.parts
+                or not relative.parts
+                or relative.parts[0] != "data"
+            ):
+                raise PermissionError(
+                    "Document must be inside workspace/data"
+                )
+
+            data_root = (root / "data").resolve()
+
+            source = (
+                root / relative
+            ).resolve(strict=True)
+
+            if not source.is_relative_to(data_root):
+                raise PermissionError(
+                    "Source escaped workspace/data"
+                )
+
+            if not source.is_file():
+                raise ValueError("Source must be a regular file")
+
+            content = source.read_bytes()
+
+            actual_hash = hashlib.sha256(content).hexdigest()
+
+            if actual_hash != document.get("content_hash"):
+                raise ValueError(
+                    "Document hash does not match catalog"
+                )
+
+            lines = content.decode("utf-8").splitlines()
+
+            if end_line > len(lines):
+                raise ValueError(
+                    "Excerpt range exceeds document length"
+                )
+
+            excerpts = document.setdefault("excerpts", [])
+
+            if not isinstance(excerpts, list):
+                raise ValueError("Invalid excerpts structure")
+
+            new_excerpt = {
+                "excerpt_id": excerpt_id,
+                "start_line": start_line,
+                "end_line": end_line,
+            }
+
+            existing = next(
+                (
+                    item for item in excerpts
+                    if item.get("excerpt_id") == excerpt_id
+                ),
+                None,
+            )
+
+            if existing is None:
+                excerpts.append(new_excerpt)
+            else:
+                existing.update(new_excerpt)
+
+        document["indexing_status"] = indexing_status
+
+        temporary = catalog_path.with_suffix(".json.tmp")
+
+        temporary.write_text(
+            json.dumps(
+                catalog,
+                ensure_ascii=False,
+                indent=2,
+            ) + "\n",
+            encoding="utf-8",
+        )
+
+        temporary.replace(catalog_path)
+
+        return json.dumps(
+            {
+                "ok": True,
+                "document_id": document_id,
+                "indexing_status": indexing_status,
+                "excerpt_count": len(document.get("excerpts", [])),
             },
             ensure_ascii=False,
         )

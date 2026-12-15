@@ -294,3 +294,22 @@ def test_web_fetch_success(workspace, monkeypatch):
     assert "Visible text" in r["text"]
     assert "secret" not in r["text"]
     assert r["truncated"] is False
+
+
+def test_write_cannot_modify_catalog(workspace):
+    catalog = workspace / "catalog.json"
+    original = '{"documents": []}'
+
+    catalog.write_text(original, encoding="utf-8")
+
+    r = result(
+        write,
+        path="catalog.json",
+        content='{"documents": [{"fake": true}]}',
+        mode="overwrite",
+    )
+
+    assert not r["ok"]
+    assert r["error"] == "ACCESS_DENIED"
+
+    assert catalog.read_text(encoding="utf-8") == original

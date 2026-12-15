@@ -72,14 +72,29 @@ Requirements:
 
 ### 6. Update catalog.json
 
-After successful indexing:
+Never modify catalog.json using write.
 
-- Set indexing_status to indexed.
-- Store excerpt_id.
-- Store start_line and end_line.
-- Preserve all other document metadata.
-- Do not remove records belonging to other documents.
-- If some excerpts failed, report a partial result.
+After each successful MCP upsert:
+- Read excerpt_id from the MCP response.
+- Call update_document_catalog.
+- Pass document_id.
+- Pass indexing_status="needs_sync".
+- Pass excerpt_id, start_line and end_line.
+
+This records each successfully indexed excerpt
+without overwriting existing catalog records.
+
+After all requested excerpts have been written
+successfully and verified through search_excerpts:
+- Call update_document_catalog again.
+- Pass indexing_status="indexed".
+- Do not pass excerpt fields in this final call.
+
+If any MCP operation fails:
+- Keep indexing_status="needs_sync".
+- Preserve successfully recorded excerpts.
+- Report the partial result.
+- Never claim that indexing is complete.
 
 ### 7. Handle moves and updates
 
