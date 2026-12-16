@@ -320,22 +320,51 @@ async def main():
 
         print("\nReady!\n")
 
+        
         while True:
 
             try:
-                user_text = input("You: ").strip()
+                user_text = input("You: ")
+
+                normalized = unicodedata.normalize(
+                    "NFKC", user_text
+                )
+
+                command = "".join(
+                    char
+                    for char in normalized
+                    if unicodedata.category(char) != "Cf"
+                ).strip().casefold()
+
+                if command == "/multi":
+                    print(
+                        "Multiline mode. "
+                        "Enter /end on a separate line to submit."
+                    )
+
+                    lines = []
+
+                    while True:
+                        line = input("... ")
+
+                        if line.strip().casefold() == "/end":
+                            break
+
+                        lines.append(line)
+
+                    user_text = "\n".join(lines)
+
+                    if not user_text.strip():
+                        print("Empty message. Ignored.")
+                        continue
+
+                else:
+                    user_text = user_text.strip()
 
             except (KeyboardInterrupt, EOFError):
                 print("\nExiting...")
                 break
 
-            normalized = unicodedata.normalize("NFKC", user_text)
-
-            command = "".join(
-                char
-                for char in normalized
-                if unicodedata.category(char) != "Cf"
-            ).strip().casefold()
 
             if not command:
                 continue
