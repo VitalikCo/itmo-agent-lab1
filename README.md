@@ -1,4 +1,4 @@
-# ITMO File Organizer
+# File Organizer
 
 A conversational file organizer built with Python and a ReAct agent using LangGraph/LangChain. The agent examines documents by their contents, proposes a topical folder structure, moves files within the workspace, maintains a catalog with UUIDs and SHA-256 hashes, and stores/searches user-selected excerpts in Elasticsearch through MCP.
 
@@ -100,8 +100,7 @@ CLI commands:
 |---|---|
 | `/help` | Show help |
 | `/exit` or `/quit` | Exit the application |
-
-The `/multi` command appears in the startup banner but does not currently have an implementation in the CLI.
+| `/multi` | Indicate multiline input |
 
 Example requests to the agent:
 
@@ -391,7 +390,6 @@ Traces may contain user messages and tool results. Before publishing them, check
 - Elasticsearch stores full-text excerpts. Embeddings, vector/hybrid retrieval and L0/L1/L2 navigation are not implemented in this version.
 - The current implementation supports UTF-8 text files. PDF, OCR and image processing are out of scope.
 - Moving a file does not automatically trigger indexing; indexing must be requested separately.
-- `/multi` is listed in the CLI banner but is not implemented.
 
 ## Stop Elasticsearch
 

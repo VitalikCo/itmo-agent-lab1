@@ -31,7 +31,7 @@ def create_llm() -> ChatOpenAI:
         model=os.environ["LLM_MODEL"],
         api_key=os.environ["LLM_API_KEY"],
         temperature=0,
-        max_tokens=2048,
+        max_tokens=32768,
         timeout=90,
         max_retries=1,
         use_responses_api=False,
