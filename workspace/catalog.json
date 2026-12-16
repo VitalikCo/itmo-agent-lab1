@@ -1,4 +1,134 @@
 {
-  "documents": [],
+  "documents": [
+    {
+      "document_id": "c79fd42d-015a-4e42-92e8-007b28d7949c",
+      "original_path": "input/projects/course_planner.txt",
+      "current_path": "data/projects/course_planner.txt",
+      "title": "Планировщик учебных проектов",
+      "category": "projects",
+      "content_hash": "3b4ac33819c25d4b03b4bedc3e8afbb2345872d75dc460ec2244871e98a926b9",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "caf82eb1-acd8-46a2-a107-5e2acb7b1851",
+      "original_path": "input/courses/search_basics.md",
+      "current_path": "data/courses/search/search_basics.md",
+      "title": "Основы информационного поиска",
+      "category": "courses/search",
+      "content_hash": "e7e27a04626b8ee5e839656a6d1bccfc5407cf61e5b4c1cd7d0ac7c5474c4676",
+      "indexing_status": "indexed",
+      "excerpts": [
+        {
+          "excerpt_id": "698e85cca11e662f9c361c3dafb5e51a645df2f95fb81654318976265a61ba27",
+          "start_line": 3,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "document_id": "5450dddf-97fc-4489-84e2-0f9154040d93",
+      "original_path": "input/courses/database_indexes.md",
+      "current_path": "data/courses/databases/database_indexes.md",
+      "title": "Индексы баз данных",
+      "category": "courses/databases",
+      "content_hash": "9b313806752a0ae683a1091cd3eca41693b4fdc2d956049eb0cb9af9f82573e7",
+      "indexing_status": "indexed",
+      "excerpts": [
+        {
+          "excerpt_id": "97817d2734fa571c03c82b19021ca6fa8bcb592977aa2b533030e618b7d988c6",
+          "start_line": 5,
+          "end_line": 6
+        }
+      ]
+    },
+    {
+      "document_id": "3a051dad-4f60-4958-a4eb-3a7adabcb3d8",
+      "original_path": "input/courses/python_notes.txt",
+      "current_path": "data/courses/programming/python_notes.txt",
+      "title": "Заметки по Python",
+      "category": "courses/programming",
+      "content_hash": "baa450fed77e77205b0a80eb7b330ba1f939789fefc897a1479da442032f2985",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "0c278b7e-676e-45e4-a428-f414c43be688",
+      "original_path": "input/projects/vector_search.md",
+      "current_path": "data/courses/search/vector_search.md",
+      "title": "Векторный поиск",
+      "category": "courses/search",
+      "content_hash": "e29d4c61a113833db56b9ca67fd1b5e095d1febff5960daff4a1d2fba5e07131",
+      "indexing_status": "indexed",
+      "excerpts": [
+        {
+          "excerpt_id": "eb859d02053a42792783039989e01b52c3b7bbb133b04d49867fe9572b1bed96",
+          "start_line": 3,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "document_id": "bbfdbac0-6023-434f-a5f0-a0108b63321e",
+      "original_path": "input/projects/architecture_note.md",
+      "current_path": "data/projects/architecture_note.md",
+      "title": "Архитектурная заметка",
+      "category": "projects",
+      "content_hash": "9d407063f1dea8918ca49bcf9b8576a3cd60bec523ce7892f95d6cddb9c0d2f5",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "6b63c7ae-3763-4108-bb93-4dd5cba656a6",
+      "original_path": "input/meetings/team_a/meeting.md",
+      "current_path": "data/meetings/team_a/meeting.md",
+      "title": "Встреча команды A",
+      "category": "meetings",
+      "content_hash": "4337cf2b8d1a7501074361b975e38d471cd66d3d17a7d3192323aebf1ec855a1",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "445cf43f-f838-429f-8696-70792ab37f32",
+      "original_path": "input/meetings/team_b/meeting.md",
+      "current_path": "data/meetings/team_b/meeting.md",
+      "title": "Встреча команды B",
+      "category": "meetings",
+      "content_hash": "45a5f2f4246f72d27fc5b30ef8823927681f6285a273d0faadcf4ab7e61659ef",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "e62d7801-9a10-498b-8937-088520ae6b9b",
+      "original_path": "input/misc/project_readme.md",
+      "current_path": "data/misc/project_readme.md",
+      "title": "Описание коллекции (README проекта)",
+      "category": "misc",
+      "content_hash": "67b2d26fc5d44a7f649daa594bd1cc9749fef28ec1b14f4125541c064c5a47be",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "3f8eca7e-7497-4a7c-980a-7f5b1a200636",
+      "original_path": "input/misc/empty.txt",
+      "current_path": "data/misc/empty.txt",
+      "title": "Пустой файл (empty.txt)",
+      "category": "misc",
+      "content_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "ba3e0a8c-8f08-4329-99c1-37fcaf4041d5",
+      "original_path": "input/new_search_note.md",
+      "current_path": "data/courses/new_search_note.md",
+      "title": "Новая заметка о поиске (BM25)",
+      "category": "courses",
+      "content_hash": "e11b45634524f525cb424bc663453335171cd362e6b058a0d22fc6983699877e",
+      "indexing_status": "not_indexed"
+    },
+    {
+      "document_id": "87331da5-a55c-400c-a121-6046af6af28d",
+      "original_path": "input/new_meeting.txt",
+      "current_path": "data/meetings/general/new_meeting.txt",
+      "title": "Новая встреча",
+      "category": "meetings",
+      "content_hash": "ff07cf08966532a7fc4a80f30cb5d0282a261ca25b7f4f8e5b1de5a3fe296f2d",
+      "indexing_status": "not_indexed"
+    }
+  ],
   "hash_algorithm": "sha256"
 }
