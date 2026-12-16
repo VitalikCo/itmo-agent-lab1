@@ -358,6 +358,8 @@ async def main():
                         print("Empty message. Ignored.")
                         continue
 
+                    command = ""
+
                 else:
                     user_text = user_text.strip()
 
@@ -366,7 +368,7 @@ async def main():
                 break
 
 
-            if not command:
+            if not user_text.strip():
                 continue
 
             if command.lower() in {
