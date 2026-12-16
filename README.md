@@ -146,7 +146,7 @@ The `model` node either generates a response or issues tool calls. The `tools` n
 
 The agent uses `InMemorySaver`. A single `thread_id` is created for each CLI run, so messages are retained between turns within that process. Conversation history does not survive an application restart. Each new CLI run receives a new thread ID.
 
-A single agent turn is limited to 25 graph steps. The current LLM configuration uses a 90-second timeout, one retry and a maximum response length of 2,048 tokens.
+A single agent turn is limited to 25 graph steps. The current LLM configuration uses a 90-second timeout, one retry and a maximum response length of 32768 tokens.
 
 ## Agent tools
 
