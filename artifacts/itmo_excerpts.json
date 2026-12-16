@@ -1,5 +1,5 @@
 {
-  "took" : 39,
+  "took" : 5,
   "timed_out" : false,
   "_shards" : {
     "total" : 1,
@@ -16,53 +16,53 @@
     "hits" : [
       {
         "_index" : "itmo_excerpts",
-        "_id" : "161b08cbeaf322dd0691b31275a7730de751e4e1ae8afb3db810c8f5eae578a9",
+        "_id" : "698e85cca11e662f9c361c3dafb5e51a645df2f95fb81654318976265a61ba27",
         "_score" : 1.0,
         "_source" : {
-          "excerpt_id" : "161b08cbeaf322dd0691b31275a7730de751e4e1ae8afb3db810c8f5eae578a9",
-          "document_id" : "489cc03d-f531-5ced-af11-58418581ed1c",
-          "current_path" : "data/courses/search_basics.md",
+          "excerpt_id" : "698e85cca11e662f9c361c3dafb5e51a645df2f95fb81654318976265a61ba27",
+          "document_id" : "caf82eb1-acd8-46a2-a107-5e2acb7b1851",
+          "current_path" : "data/courses/search/search_basics.md",
           "title" : "Основы информационного поиска",
-          "category" : "courses",
-          "text" : "# Основы информационного поиска\n\nИнформационный поиск позволяет находить документы,\nсоответствующие запросу пользователя.\n\nОсновные этапы: обработка запроса, поиск кандидатов,\nранжирование результатов и формирование ответа.\n\nПолнотекстовый поиск основан на совпадении терминов.",
-          "start_line" : 1,
-          "end_line" : 9,
+          "category" : "courses/search",
+          "text" : "Информационный поиск позволяет находить документы,\nсоответствующие запросу пользователя.",
+          "start_line" : 3,
+          "end_line" : 4,
           "content_hash" : "e7e27a04626b8ee5e839656a6d1bccfc5407cf61e5b4c1cd7d0ac7c5474c4676",
-          "indexed_at" : "2026-12-14T19:47:19.269097+00:00"
+          "indexed_at" : "2026-12-16T15:25:52.270836+00:00"
         }
       },
       {
         "_index" : "itmo_excerpts",
-        "_id" : "1fb796228ef8e12da9447321dee7ccbc37f2b2c93f8286cefa79841131ed96fd",
+        "_id" : "eb859d02053a42792783039989e01b52c3b7bbb133b04d49867fe9572b1bed96",
         "_score" : 1.0,
         "_source" : {
-          "excerpt_id" : "1fb796228ef8e12da9447321dee7ccbc37f2b2c93f8286cefa79841131ed96fd",
-          "document_id" : "d0f6bcb8-986d-5720-803b-b5cd97d1db93",
-          "current_path" : "data/courses/vector_search.md",
+          "excerpt_id" : "eb859d02053a42792783039989e01b52c3b7bbb133b04d49867fe9572b1bed96",
+          "document_id" : "0c278b7e-676e-45e4-a428-f414c43be688",
+          "current_path" : "data/courses/search/vector_search.md",
           "title" : "Векторный поиск",
-          "category" : "courses",
-          "text" : "# Векторный поиск\n\nВекторный поиск использует числовые представления текста\nдля сравнения смысловой близости документов и запросов.\n\nEmbedding-модель преобразует текст в вектор.\nЗатем система ищет близкие векторы с помощью метрики\nкосинусного сходства или других способов сравнения.\n\nПрименяется в семантическом поиске и RAG-системах.",
-          "start_line" : 1,
-          "end_line" : 10,
+          "category" : "courses/search",
+          "text" : "Векторный поиск использует числовые представления текста\nдля сравнения смысловой близости документов и запросов.",
+          "start_line" : 3,
+          "end_line" : 4,
           "content_hash" : "e29d4c61a113833db56b9ca67fd1b5e095d1febff5960daff4a1d2fba5e07131",
-          "indexed_at" : "2026-12-14T20:59:29.165530+00:00"
+          "indexed_at" : "2026-12-16T15:25:59.717474+00:00"
         }
       },
       {
         "_index" : "itmo_excerpts",
-        "_id" : "7428a3ff3f1d1a3ac8c4cb9dd6cbadbecfffa26cfa1191092f464b966e268b65",
+        "_id" : "97817d2734fa571c03c82b19021ca6fa8bcb592977aa2b533030e618b7d988c6",
         "_score" : 1.0,
         "_source" : {
-          "excerpt_id" : "7428a3ff3f1d1a3ac8c4cb9dd6cbadbecfffa26cfa1191092f464b966e268b65",
-          "document_id" : "40893aee-8139-5084-a13e-bdc4df329a0e",
-          "current_path" : "data/courses/databases/database_indexes.md",
+          "excerpt_id" : "97817d2734fa571c03c82b19021ca6fa8bcb592977aa2b533030e618b7d988c6",
+          "document_id" : "5450dddf-97fc-4489-84e2-0f9154040d93",
+          "current_path" : "data/courses/database_indexes.md",
           "title" : "Индексы баз данных",
-          "category" : "courses",
-          "text" : "# Индексы баз данных\n\nИндекс ускоряет поиск данных в базе данных.\n\nB-tree подходит для поиска по диапазонам и точным значениям.\nHash-индекс эффективен при поиске по точному совпадению.\n\nИндексы требуют дополнительного места и увеличивают\nстоимость операций изменения данных.",
-          "start_line" : 1,
-          "end_line" : 9,
+          "category" : "courses/databases",
+          "text" : "B-tree подходит для поиска по диапазонам и точным значениям.\nHash-индекс эффективен при поиске по точному совпадению.",
+          "start_line" : 5,
+          "end_line" : 6,
           "content_hash" : "9b313806752a0ae683a1091cd3eca41693b4fdc2d956049eb0cb9af9f82573e7",
-          "indexed_at" : "2026-12-15T00:39:40.352405+00:00"
+          "indexed_at" : "2026-12-16T16:33:29.484709+00:00"
         }
       }
     ]

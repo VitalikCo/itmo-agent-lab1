@@ -11,10 +11,24 @@ from pathlib import Path
 from langchain_core.tools import tool
 from typing import Literal
 
+from functools import wraps
+from threading import RLock
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DEFAULT_WORKSPACE = PROJECT_ROOT / "workspace"
+
+_CATALOG_LOCK = RLock()
+
+
+def serialize_catalog_updates(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        with _CATALOG_LOCK:
+            return func(*args, **kwargs)
+
+    return wrapper
 
 
 def workspace_root() -> Path:
@@ -48,8 +62,8 @@ def validate_relative_path(
 
     return path
 
-
 @tool("register_document")
+@serialize_catalog_updates
 def register_document(
     original_path: str,
     current_path: str,
@@ -249,6 +263,7 @@ def register_document(
         )
 
 @tool("update_document_catalog")
+@serialize_catalog_updates
 def update_document_catalog(
     document_id: str,
     indexing_status: Literal[

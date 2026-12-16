@@ -81,8 +81,8 @@ async def main():
 
         document = next(
             item for item in catalog["documents"]
-            if item["current_path"]
-            == "data/courses/search_basics.md"
+            if item["original_path"]
+            == "input/courses/search_basics.md"
         )
 
         file_path = (
