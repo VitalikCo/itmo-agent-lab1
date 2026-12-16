@@ -1,16 +1,4 @@
 {
-  "documents": [
-    {
-      "document_id": "426585bd-1457-4622-b3e4-2b11ce0c8663",
-      "original_path": "input/projects/architecture_note.md",
-      "current_path": "data/projects/architecture_note.md",
-      "title": "Архитектурная заметка",
-      "category": "projects",
-      "content_hash": "9d407063f1dea8918ca49bcf9b8576a3cd60bec523ce7892f95d6cddb9c0d2f5",
-      "indexing_status": "not_indexed"
-    }
-  ],
+  "documents": [],
   "hash_algorithm": "sha256"
-}
-ha256"
 }
